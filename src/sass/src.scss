@@ -38,25 +38,25 @@ $h2-font-size: 2.5rem;
     margin: 10px 0;
 }
 
-allert-danger {
+.allert-danger {
     @extend %allert;
     background-color: #f8d7da !important;
     color: #721c24 !important;
 }
 
-allert-success {
+.allert-success {
     @extend %allert;
     background-color: #d4edda !important;
     color: #155724 !important;
 }
 
-allert-warning {
+.allert-warning {
     @extend %allert;
     background-color: #fff3cd !important;
     color: #856404 !important;
 }
 
-allert-info {
+.allert-info {
     @extend %allert;
     background-color: #cce5ff !important;
     color: #004085 !important;
