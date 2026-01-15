@@ -4,6 +4,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import time
 
+DATABASE_URL = "http://localhost/phpmyadmin/index.php?route=/table/change&db=dictionary&table=dictionary_terms"
+
 def get_files_content(file_path):
         try:
             with open(file_path, 'r', encoding='utf-8') as file:
@@ -22,10 +24,14 @@ def get_files_content(file_path):
 
 def test():
     driver = webdriver.Chrome()
-    
-    driver.get("http://localhost/phpmyadmin/index.php?route=/table/change&db=dictionary&table=dictionary_terms")
+    try:
+        driver.get(DATABASE_URL)
+    except Exception as e:
+        print(f"Error navigating to the URL: {e}")
+        driver.quit()
+        return
     driver.maximize_window()
-    WebDriverWait(driver, 10).until(EC.url_to_be("http://localhost/phpmyadmin/index.php?route=/table/change&db=dictionary&table=dictionary_terms"))
+    WebDriverWait(driver, 10).until(EC.url_to_be(DATABASE_URL))
     print("Page loaded successfully.")
     time.sleep(1)
     
@@ -52,7 +58,7 @@ def test():
         term_field = driver.find_element(By.ID, "field_2_3")
         translation_field = driver.find_element(By.ID, "field_3_3")
         definition_field = driver.find_element(By.ID, "field_4_3")
-        submit_button = driver.find_element(By.CLASS_NAME, "btn-primary")
+        submit_button = driver.find_element(By.CSS_SELECTOR, "[data-id='submitBtn']")
 
         # Check if all required fields are present
         if not ids_field or not term_field or not translation_field or not definition_field or not submit_button:
@@ -77,13 +83,10 @@ def test():
                 term_field.send_keys(terms[IDs.index(id)])
                 translation_field.send_keys(translation[IDs.index(id)])
                 definition_field.send_keys(definition[IDs.index(id)])
-                # try:
-                #     WebDriverWait(driver, 5).until(EC.element_to_be_clickable((By.CLASS_NAME, "btn-primary")))
-                #     submit_button.click()
-                #     print(f"Successfully inserted data for ID: {id}")
-                # except Exception as e:
-                #     print(f"An error occurred while inserting data for ID {id}: {e}")
-                
+                submit_button.click()
+                time.sleep(10)
+                break
+
         driver.quit()
     
 if __name__ == "__main__":
